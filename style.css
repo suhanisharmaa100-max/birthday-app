@@ -1,0 +1,287 @@
+/* General body for both pages */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+}
+
+/* Container styling */
+.container {
+  background: rgba(255, 255, 255, 0.2); /* white with 20% opacity */
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 800px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  z-index: 1; /* ensures it stays above the hearts */
+  backdrop-filter: blur(10px); /* optional: makes text easier to read */
+}
+
+/* Button Styling */
+button {
+  background: #ff4081;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+button:hover { background: #e91e63; }
+
+/* First Page (Welcome) */
+body.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffdde1,#ff9a9e);
+  .birthday-gif {
+  width: 500px;       /* Adjust size */
+  margin: 40px auto;  /* Center it */
+  display: block;
+  border-radius: 15px; /* optional rounded corners */
+  box-shadow: 0 5px 15px rgba(234, 224, 224, 0.2); /* optional shadow */
+}
+
+}
+
+/* Second Page (Surprise) */
+body.surprise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: 5px;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 5s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Photo Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+.gallery img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+  animation: floatPhoto 2s ease-in-out infinite; /* floating effect */
+}
+
+.gallery img:hover {
+  transform: scale(1.1);  /* zoom on hover still works */
+}
+
+@keyframes floatPhoto {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.gallery img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Letter Styling */
+.note {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  padding: 12px;       /* smaller padding */
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+
+
+.note h2 {
+  text-align: center;
+  color: #ff4081;
+  margin-bottom: 20px;
+}
+.note p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: #151414;
+}
+.note .ending {
+  font-weight: bold;
+  text-align: center;
+  font-size: 20px;
+  color: #e91e63;
+}
+@keyframes slideIn {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+/* Hearts Animation */
+#hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* So it doesn’t block clicks */
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4081;
+  transform: rotate(45deg);
+  animation: floatUp linear forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4081;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-50px) rotate(45deg); opacity: 0; }
+}
+/* Cake Page */
+body.cakePage {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+.cake-container {
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 2s ease forwards;
+}
+
+.cake-container h1 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 10px #ff4081;
+}
+
+.cake {
+  width: 300px;
+  animation: floatCake 3s ease-in-out infinite;
+}
+
+/* Cake float animation */
+@keyframes floatCake {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Fade in for container */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.video-box {
+  position: relative;
+  width: 90%;          /* smaller width */
+  max-width: 600px;    /* reduce from 800px */
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1); /* more transparent */
+  backdrop-filter: blur(15px);          /* slight blur for readability */
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+  padding: 20px;
+}
+
+
+.background-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0.4; /* lower opacity makes video very subtle */
+}
+
+
+.overlay-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  color: #fff;
+}
+/* Countdown Page */
+.countdownPage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.countdown-container {
+  text-align: center;
+  background: rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+#timer {
+  font-size: 2rem;
+  margin: 20px 0;
+}
+
+ 
